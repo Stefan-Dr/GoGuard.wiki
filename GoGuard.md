@@ -349,3 +349,14 @@ Requires a valid and active **Session-ID** header.
         }
         ```
         
+# Database Schema
+
+## Devices Table
+| Column      | Type         | Description                              |
+|-------------|--------------|------------------------------------------|
+| Id          | INT (PK)     | Unique device identifier                 |
+| Hwid        | NVARCHAR(128)| Hardware ID, unique                      |
+| Uid         | NVARCHAR(128)| Generated unique device identifier, nullable     |
+| LicenceKey  | NCHAR(128)   | Base64 encoded license key, nullable     |
+| DateTime    | DATETIME     | Last update timestamp, nullable          |
+
