@@ -13,7 +13,7 @@
 
 Returns a JSON response confirming the server is alive.
 
-### **Response:**
+### **Response**
 
 ```json
 {
