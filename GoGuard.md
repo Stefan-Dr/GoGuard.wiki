@@ -69,7 +69,7 @@ This mechanism establishes a secure communication channel using asymmetric crypt
 | Field | Description                                                    |
 |--------|---------------------------------------------------------------|
 | publicKey    | The server's RSA public key in PEM format               |
-| Session-ID    | A unique session identifier (base64 encoded string)    |
+| Session-ID    | A unique session identifier (URL-safe Base64 random string without padding)    |
 
 
 ## `POST /digital-signature`
