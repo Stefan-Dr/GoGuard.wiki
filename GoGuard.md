@@ -14,7 +14,7 @@
 Returns a JSON response confirming the server is alive.
 
 ### **Response**
-
+-
 ```json
 {
   "message": "pong"
@@ -52,19 +52,30 @@ This mechanism establishes a secure communication channel using asymmetric crypt
 
 
 ### **Response**
+-    - **Status Code:** 200 OK
 
-- **Status Code:** 200 OK
+     - **Content-Type:** application/json
 
-- **Content-Type:** application/json
+     - **Body:**
 
-- **Body:**
+         ```json
+         {
+             "publicKey": "string",
+             "Session-ID": "string"
+         }
+         ```
+-   
+    - **Status Code:** 429 Too Many Requests
 
-    ```json
-    {
-        "publicKey": "string",
-        "Session-ID": "string"
-    }
-    ```
+    - **Content-Type:** application/json
+
+    - **Body:**
+
+        ```json
+        {
+            "error": "Too Many Requests" 
+        }
+        ```
 
 | Field | Description                                                    |
 |--------|---------------------------------------------------------------|
@@ -162,6 +173,18 @@ This mechanism establishes a secure communication channel using asymmetric crypt
             "error": "invalid or expired session" 
         }
         ```
+-   
+    - **Status Code:** 429 Too Many Requests
+
+    - **Content-Type:** application/json
+
+    - **Body:**
+
+        ```json
+        {
+            "error": "Too Many Requests" 
+        }
+        ```
 - 
     - **Status Code:** 500 Internal Server Error
 
@@ -240,6 +263,18 @@ Requires a valid and active **Session-ID** header.
         ```json
         {
             "Error": "invalid or expired session"
+        }
+        ```
+-   
+    - **Status Code:** 429 Too Many Requests
+
+    - **Content-Type:** application/json
+
+    - **Body:**
+
+        ```json
+        {
+            "error": "Too Many Requests" 
         }
         ```
 -   
@@ -334,6 +369,18 @@ Requires a valid and active **Session-ID** header.
         ```json
         {
             "error": "invalid or expired session"
+        }
+        ```
+-   
+    - **Status Code:** 429 Too Many Requests
+
+    - **Content-Type:** application/json
+
+    - **Body:**
+
+        ```json
+        {
+            "error": "Too Many Requests" 
         }
         ```
 - 
