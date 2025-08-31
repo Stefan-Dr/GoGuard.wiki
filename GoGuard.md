@@ -407,3 +407,36 @@ Requires a valid and active **Session-ID** header.
 | LicenceKey  | NCHAR(128)   | Base64 encoded license key, nullable     |
 | DateTime    | DATETIME     | Last update timestamp, nullable          |
 
+# SQL Server Setup
+
+## 1️⃣ SQL Server Installation
+- **Version used:** SQL Server 2019 Express (MSSQL15)  
+- **Download link:** [Microsoft SQL Server Downloads](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)  
+- **Authentication options:**
+  - Windows Authentication (default)  
+  - SQL Server Authentication (`sa` login)
+
+---
+
+## 2️⃣ Enable SQL Server Authentication
+By default, SQL Server uses Windows Authentication. To enable the `sa` login:  
+
+1. In **SSMS**, right-click the server → **Properties** → **Security** → select **SQL Server and Windows Authentication mode**.  
+2. Right-click on `sa` → **Properties** → **Status** → **Enabled**.  
+3. Set the password (`sapassword`) using T-SQL:
+
+```sql
+ALTER LOGIN sa WITH PASSWORD = 'sapassword';
+```
+
+4. Restart the server
+
+## 3️⃣ Enable TCP/IP for Go Application
+
+1. Open **SQL Server Configuration Manager** → **SQL Server Network Configuration → Protocols for SQLEXPRESS**.  
+2. Enable **TCP/IP**.  
+3. Set the port to **1433** (optional but recommended for static connection).  
+4. If needed, allow port 1433 in Windows Firewall.
+5. Restart the server
+
+---
