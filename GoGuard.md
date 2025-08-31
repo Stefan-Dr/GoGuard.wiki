@@ -437,6 +437,7 @@ ALTER LOGIN sa WITH PASSWORD = 'sapassword';
 2. Enable **TCP/IP**.  
 3. Set the port to **1433** (optional but recommended for static connection).  
 4. If needed, allow port 1433 in Windows Firewall.
-5. Restart the server
+5. Ensure that the **SQL Server Browser** service is running and set to **Automatic** startup. This is required for clients to locate the database instance.  
+6. Restart the server
 
 ---
